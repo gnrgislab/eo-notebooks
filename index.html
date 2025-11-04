@@ -89,14 +89,15 @@
 
   <div class="sidebar">
     <h2>Notebook Viewer</h2>
-    <button class="nav-btn active" onclick="loadNotebook('notebooks/vegetation_index.html', this)">🌿 Vegetation Index</button>
-    <button class="nav-btn" onclick="loadNotebook('notebooks/ndvi_timeseries.html', this)">📈 NDVI Time Series</button>
-    <button class="nav-btn" onclick="loadNotebook('notebooks/change_detection.html', this)">🛰️ Change Detection</button>
+    <button class="nav-btn active" onclick="loadNotebook('notebooks/rasterio.html', this)">rasterio</button>
+    <button class="nav-btn" onclick="loadNotebook('notebooks/geopandas.html', this)"> geopandas</button>
+    <button class="nav-btn" onclick="loadNotebook('notebooks/stac_xarray.html', this)">STAC & Xarray</button>
+    <button class="nav-btn" onclick="loadNotebook('notebooks/folium.html', this)">folium</button>
   </div>
 
   <div class="viewer">
     <iframe id="notebookFrame" 
-            src="notebooks/vegetation_index.html" 
+            src="notebooks/rasterio.html" 
             sandbox="allow-same-origin allow-scripts"
             scrolling="yes">
     </iframe>
