@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notebook Gallery</title>
+
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #f9f9f9;
+    font-family: system-ui, sans-serif;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+  }
+
+  body {
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 220px;
+    background: #222;
+    color: white;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 0;
+  }
+
+  .sidebar h2 {
+    font-size: 1.1rem;
+    text-align: center;
+    margin: 0 0 1rem 0;
+    color: #f5f5f5;
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    color: white;
+    text-align: left;
+    padding: 0.8rem 1rem;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .nav-btn:hover, .nav-btn.active {
+    background: #444;
+  }
+
+  /* Main viewer */
+  .viewer {
+    flex: 1;
+    position: relative;
+  }
+
+  iframe {
+    width: 100%;
+    height: 100vh;
+    border: none;
+    background: white;
+  }
+
+  /* Overlay blocks copying or right-click inside iframe */
+  .no-interact-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: transparent;
+    z-index: 10;
+    pointer-events: none; /* keeps scroll inside iframe */
+  }
+
+  /* Disable printing */
+  @media print {
+    body { display: none; }
+  }
+</style>
+</head>
+
+<body>
+
+  <div class="sidebar">
+    <h2>Notebook Viewer</h2>
+    <button class="nav-btn active" onclick="loadNotebook('notebooks/vegetation_index.html', this)">🌿 Vegetation Index</button>
+    <button class="nav-btn" onclick="loadNotebook('notebooks/ndvi_timeseries.html', this)">📈 NDVI Time Series</button>
+    <button class="nav-btn" onclick="loadNotebook('notebooks/change_detection.html', this)">🛰️ Change Detection</button>
+  </div>
+
+  <div class="viewer">
+    <iframe id="notebookFrame" 
+            src="notebooks/vegetation_index.html" 
+            sandbox="allow-same-origin allow-scripts"
+            scrolling="yes">
+    </iframe>
+    <div class="no-interact-overlay"></div>
+  </div>
+
+<script>
+  // Load notebook dynamically
+  function loadNotebook(path, btn) {
+    document.getElementById('notebookFrame').src = path;
+
+    // update active state
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Disable right-click globally
+  document.addEventListener('contextmenu', e => e.preventDefault());
+
+  // Disable key shortcuts like Ctrl+C, Ctrl+S, Ctrl+P
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey && ['c','p','s','u'].includes(e.key.toLowerCase())) ||
+        e.key === 'PrintScreen') {
+      e.preventDefault();
+    }
+  });
+</script>
+
+</body>
+</html>
